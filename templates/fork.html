@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p> You continue down the same path and eventually reach yet another fork. 
+        <br> There is a wooden sign in between the two paths. It reads:
+        <br>
+        <br><b>A: It is sunny</b> 
+        <br><b>B: There is snow on the ground</b> 
+        <br><b>C: It is not raining</b>
+        <br>
+        <br><b>A → (¬B ∧ ¬C)</b>
+        <br>
+        <br> The sign on the left path reads: <p1>If it is sunny, then there is no snow on the ground and it is not raining</p1> 
+        <br>
+        <br> The sign on the right path reads: <p1>It is sunny, so there is no snow on the ground and it is not raining </p1> 
+        <br>
+    </div>
+
+<div class="row">
+    <form action="{{ url_for('fork')}}" method = "post">
+    <p><b>Which path will you take?</b></p>
+    <!-- The correct statement/path is the left path since the other statement implies AND not an implication-->
+        <input type="radio" name="fork" value="left_fork">Left<br/>
+        <input type="radio" name="fork" value="right_fork">Right<br/>
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <button type="submit" name="day2" value="continue">continue</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts:</b> Good thing your teacher taught you to always take the [correct] path...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

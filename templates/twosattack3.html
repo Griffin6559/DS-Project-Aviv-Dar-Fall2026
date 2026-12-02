@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p> You land a kick on the <p1>[Two-Toned Cobra]</p1>'s torso.
+    <br>
+    <br>The monster writhes on the ground. Just one more hit and it's dead.
+    <br>     
+</div>
+
+<div class="row">
+    <form action="{{ url_for('twosattack3')}}" method = "post">
+    <p><b>To deal damage you must convert the base 10 number to 6-bit two's complement binary</b></p>
+    <p1>-18</p1>
+    <!-- answer is 101110 -->
+    <br>
+        <input type="text" name="twosattack3">
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <br>
+        <button type="submit">Attack</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>Perfect aim! You just have to hit the same spot one more time...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

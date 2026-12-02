@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>You manage to jerk back your elbow and create enough motion to stab the <p1>[Two-Toned Cobra]</p1>
+    <br>It instantly releases you and unravels.
+    <br>
+    <br>A quiet <p1><i>hisss</i></p1> is heard as it draws its final breath.
+    <br> 
+    <br>You catch your breath and are finally able to inspect the river. You notice that in place of a bridge is a simple stone pedestal.
+    </div>
+
+<div class="row">
+    <form action="{{ url_for('defeated_cobra')}}" method = "post">
+    <p><b>You need to get closer to see the runes.</b></p>
+    <br>
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <button type="submit" name="river" value="approach">approach the pedestal</button>
+        <br>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts:</b> You really thought you were going to die there...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

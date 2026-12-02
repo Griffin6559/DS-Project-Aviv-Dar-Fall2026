@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>That didn't seem to be right...
+    <br>
+    <br> The people present are the King, the Princess, your friend, and you
+    <br>
+    <br><p1>1. Knight(x): x is a knight</p1>
+    <br><p1>2. Royal(x): x is part of the Royal Guard</p1>
+    <br><p1>3. Knows(x,y): x knows y</p1>
+    <br> 
+    <br> When you approached and knelt before the King, he said <b>"You are now a Knight of the Royal Guard. Every knight in my Royal Guard knows me."</b>
+    <br>
+</div>
+
+<div class="row">
+    <form action="{{ url_for('finale2_wrong')}}" method = "post">
+    <p><b>Write the logic statement:</b></p>
+        <br>
+        <br><p1>Every knight in the Royal Guard knows the King</p1>
+        <br>
+        <select name="finale1" required>
+            <option value="">Choose...</option>
+            <option value="exists">∃x</option>
+            <option value="forall">∀x</option>
+            <!-- forall -->
+        </select>
+        <p1>((</p1>
+
+        <select name="finale2" required>
+            <option value="">Choose...</option>
+            <option value="x">Knight(x)</option>
+            <option value="you">Knight(You)</option>
+            <!-- x -->
+        </select>
+
+        <select name="finale3" required>
+            <option value="">Choose...</option>
+            <option value="and">∧</option>
+            <option value="or">∨</option>
+            <!-- and -->
+        </select>
+
+        <select name="finale4" required>
+            <option value="">Choose...</option>
+            <option value="x">Royal(x)</option>
+            <option value="you">Royal(You)</option>
+            <!-- x -->
+        </select>
+        <p1>)</p1>
+
+        <select name="finale5" required>
+            <option value="">Choose...</option>
+            <option value="implication">→</option>
+            <option value="and">∧</option>
+            <!-- implication -->
+        </select>
+
+        <p1>Knows(</p1>
+        <select name="finale6" required>
+            <option value="">Choose...</option>
+            <option value="xy">x, y</option>
+            <option value="xyou">x, You</option>
+            <option value="xking">x, King</option>
+            <option value="xroyal">x, Royal</option>
+            <!-- xking -->
+        </select>
+        <p1>))</p1>
+    
+        <input type="hidden" name="health" value="{{health}}">
+        <input type="hidden" name="name" value="{{name}}">
+        <br>
+        <br>
+        <button type="submit">Finalize Answer</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>You just need to complete this logic statement...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

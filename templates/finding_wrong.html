@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p><p1><i>Oops!</i></p1> You accidentally approached the wrong person, that isn't your friend. 
+    <br>
+    <br>To find your friend, you must formulate a logic statement.
+    <br>
+    <br><p1>1. You(x): You know x</p1>
+    <br><p1>2. Knight(x): x is a knight</p1>
+    <br><p1>3. Royal(x): x is in the Royal Guard</p1>
+    <br>
+    <br> You must write the logic statement "There exists a knight who knows you and is part of the Royal Guard"
+</div>
+
+<div class="row">
+    <form action="{{ url_for('finding_wrong')}}" method = "post">
+
+        <input type="hidden" name="health" value="{{health}}">
+        <input type="hidden" name="name" value="{{name}}">
+
+        <select name="option1" required>
+            <option value="">Choose...</option>
+            <option value="exists">∃x</option>
+            <option value="forall">∀x</option>
+            <!-- exists -->
+        </select>
+        <p1>(Knight(x)</p1>
+        <select name="option2" required>
+            <option value="">Choose...</option>
+            <option value="and">∧</option>
+            <option value="or">∨</option>
+            <!-- and -->
+        </select>
+        <p1>You(x)</p1>
+        <select name="option3" required>
+            <option value="">Choose...</option>
+            <option value="and">∧</option>
+            <option value="or">∨</option>
+            <!-- and -->
+        </select>
+        <p1>Royal(x))</p1>
+
+        <br>
+        <br>
+        <button type="submit">Finalize Answer</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>You swear their hair looks just like that...How were you supposed to know...?
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

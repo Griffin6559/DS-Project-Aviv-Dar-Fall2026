@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p><p1><i>Yes!</i></p1> Your sword strikes true and you spear the <p1>[Binary Wolf]</p1> through it's heart.
+        <br> The <p1>[Binary Wolf]</p1> drops dead. You killed it. 
+        <br> 
+        <br>
+        <br> Well, it certainly wasn't the most restful night, but the sun is rising. It is time to continue your journey. 
+</div>
+
+<div class="row">
+    <form action="{{ url_for('wolf_dead')}}" method = "post">
+    <p><b>It is time to continue on your journey! </b></p>
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <button type="submit" name="day2" value="continue">continue</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts:</b> You wish you could have gotten some more sleep...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

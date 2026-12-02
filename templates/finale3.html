@@ -1,0 +1,126 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>Your friend smiles. You must have correctly written the second statement. 
+    <br>Now, for the last step, you just need to prove whether the King's declarations are logically consistent or not.
+    <br>
+    <br> The people present are the King, the Princess, your friend, and you
+    <br>
+    <br><p1>1. Knight(x): x is a knight</p1>
+    <br><p1>2. Royal(x): x is part of the Royal Guard</p1>
+    <br><p1>3. Knows(x,y): x knows y</p1>
+    <br> 
+    <br> When you approached and knelt before the King, he said <b>"You are now a Knight of the Royal Guard. Every knight in my Royal Guard knows me."</b>
+    <br>
+</div>
+
+<div class="row">
+    <form action="{{ url_for('finale3')}}" method = "post">
+    <p><b>Complete the truth table to prove whether the King's statement is logically consistent or not]</b></p>
+        <br>
+        <br><b>King</b>
+        <br>Is a knight: <p1>True</p1>
+        <br> Knows the King: <p1>True</p1>
+        <br>This aligns with the King's statement: <p1>True</p1>
+        <br>
+        <br><b>Princess</b>
+        <br>Is a knight:
+        <select name="finale1" required>
+            <option value="">Choose...</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+            <!-- false -->
+        </select>
+        <br>Knows the King:
+        <select name="finale2" required>
+            <option value="">Choose...</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+            <!-- true -->
+        </select>
+        <br>This aligns with the King's statement:
+        <select name="finale3" required>
+            <option value="">Choose...</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+            <!-- true -->
+        </select>
+        <br>
+        <br><b>Your Friend</b>
+        <br>Is a knight:
+        <select name="finale4" required>
+            <option value="">Choose...</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+            <!-- true -->
+        </select>
+        <br>Knows the King:
+        <select name="finale5" required>
+            <option value="">Choose...</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+            <!-- true -->
+        </select>
+        <br>This aligns with the King's statement:
+        <select name="finale6" required>
+            <option value="">Choose...</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+            <!-- true -->
+        </select>
+        <br>
+        <br><b>You</b>
+        <br>Is a knight:
+        <select name="finale7" required>
+            <option value="">Choose...</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+            <!-- true -->
+        </select>
+        <br>Knows the King: <p1>True</p1>
+        <br>This aligns with the King's statement:
+        <select name="finale8" required>
+            <option value="">Choose...</option>
+            <option value="true">True</option>
+            <option value="false">False</option>
+            <!-- true -->
+        </select>
+    
+        <input type="hidden" name="health" value="{{health}}">
+        <input type="hidden" name="name" value="{{name}}">
+        <br>
+        <br>
+        <button type="submit">Finalize Answer</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>Once you have finished this problem, you will officially be a knight of the Royal Guard...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

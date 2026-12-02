@@ -1,0 +1,125 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>Scrawled in runes on the pedestal is <b>[21 lbs]</b>.
+        <br> 
+        <br>Next to the pedestal are six gemstones, each also labeled with their weights. 
+        <br>
+        <br><p1>Amethyst: 1 lbs</p1>
+        <br><p1>Ruby: 3 lbs</p1>
+        <br><p1>Amber: 4 lbs</p1>
+        <br><p1>Sapphire: 6 lbs</p1>
+        <br><p1>Opal: 15 lbs</p1>
+        <br><p1>Topaz: 17 lbs</p1>
+        <br>
+        <br>A sign tells you the rules:
+        <br><b>1. The pedestal must carry a weight of exactly 21lbs.
+        <br>2. The binary representations of the chosen stones' weights must add up to 10101 (21's binary representation).</b>
+        <br>3. There can either be two stones <p1>or</p1> three stones placed on the pedestal.
+        <br>4. Each gemstone can only be used once.
+    </div>
+
+<div class="row">
+    <form action="{{ url_for('river')}}" method = "post">
+    <p><b>Which gemstones do you place on the pedestal?</b></p>
+        <select name="stone1" id="stone1" required>
+            <option value="">Choose...</option>
+            <option value="amethyst">Amethyst</option>
+            <option value="ruby">Ruby</option>
+            <option value="amber">Amber</option>
+            <option value="sapphire">Sapphire</option>
+            <option value="opal">Opal</option>
+            <option value="topaz">Topaz</option>
+        </select>
+
+        <select name="stone2" id="stone2" required>
+            <option value="">Choose...</option>
+            <option value="amethyst">Amethyst</option>
+            <option value="ruby">Ruby</option>
+            <option value="amber">Amber</option>
+            <option value="sapphire">Sapphire</option>
+            <option value="opal">Opal</option>
+            <option value="topaz">Topaz</option>
+        </select>
+
+        <select name="stone3" id="stone3">
+            <option value="">Optional...</option>
+            <option value="amethyst">Amethyst</option>
+            <option value="ruby">Ruby</option>
+            <option value="amber">Amber</option>
+            <option value="sapphire">Sapphire</option>
+            <option value="opal">Opal</option>
+            <option value="topaz">Topaz</option>
+        </select>        
+
+
+
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <button type="submit" name="day2" value="continue">continue</button>
+    </form>
+    <script>
+        const selects = document.querySelectorAll(
+            'select[name^="stone"]'
+        );
+
+        function updateOptions() {
+
+            //get all currently selected gemstones
+            const selected = Array.from(selects)
+                .map(select => select.value)
+                .filter(value => value !== "");
+
+            //go through each drop down
+            selects.forEach(select => {
+
+                Array.from(select.options).forEach(option => {
+
+                    if (option.value === "") return;
+
+                    //remove gemstone option if it is selected in another dropdown 
+                    option.disabled = selected.includes(option.value)
+                        && select.value !== option.value;
+
+                });
+
+            });
+        }
+
+        //update each time user changes their selection
+        selects.forEach(select => {
+            select.addEventListener("change", updateOptions);
+        });
+    </script>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts:</b> You wonder what would happen if you took the gemstones with you...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>The pedestal begins to glow and suddenly numbers shoot out of it, creating a bridge made of strings of glowing binary from your side of the river to the other.
+    <br>
+    <br>With cautious steps, you walk across the bridge, ignoring the water that rushes beneath you.
+    <br>
+    <br>Shortly after you start walking through the woods once more, the trees begin to clear and you finally see it. The city of Inbary.     
+    <br>The gates are made of grand arches and the buildings tower over their surroudings. 
+    <br>
+</div>
+
+<div class="row">
+    <form action="{{ url_for('bridge')}}" method = "post">
+    <p><b>You have arrived.</b></p>
+
+        <input type="hidden" name="health" value="{{health}}">
+        <input type="hidden" name="name" value="{{name}}">
+        <button type="submit" name="arrived" value="enter">enter the city</button>
+        <br>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>You are so close. You just have to find the King and officially join the Royal Guard...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p> You approach the door of the cabin but realize there is no handle, instead there are three glowing shapes carved into the wood in various orders.
+        <br>
+        <br>  You remember the rules of runes from your training back home,
+        <br>
+        <br><b>i) If the circle is not all the way on the left then the triangle must be on the far right</b>
+        <br>
+        <br><b>ii) If the triangle is not on the far right, then the square must be on the far right </b>
+        <br>
+</div>
+
+
+<div class="row">
+    <form action="{{ url_for('cabin')}}" method="post">
+
+        <p>Fill in all the runes correctly</p>
+
+        <p>1. Circle > Square > Triangle</p>
+        <!-- True -->
+        <select name="answer1" required>
+            <option value="">Choose...</option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <p>2. Square > Triangle > Circle</p>
+        <!-- False -->
+        <select name="answer2" required>
+            <option value="">Choose...</option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <p>3. Triangle > Circle > Square</p>
+        <!-- False -->
+        <select name="answer3" required>
+            <option value="">Choose...</option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <p>4. Triangle > Square > Circle</p>
+        <!-- False -->
+        <select name="answer4" required>
+            <option value="">Choose...</option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <p>5. Circle > Triangle > Square</p>
+        <!-- True -->
+        <select name="answer5" required>
+            <option value="">Choose...</option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <p>6. Square > Circle > Triangle</p>
+        <!-- True -->
+        <select name="answer6" required>
+            <option value="">Choose...</option>
+            <option value="True">True</option>
+            <option value="False">False</option>
+        </select>
+
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+
+
+        <br><br>
+        <button type="submit">Finalize Answers</button>
+
+    </form>
+</div>
+
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>Good thing you remember the rules your teacher taught you...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

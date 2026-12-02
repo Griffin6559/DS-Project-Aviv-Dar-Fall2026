@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>Your friend takes you into the castle and alerts the King to your presence. 
+    <br>Once he is ready, the King invites you into the throne room. 
+    <br>
+    <br> The people present are the King, the Princess, your friend, and you
+    <br>
+    <br><p1>1. Knight(x): x is a knight</p1>
+    <br><p1>2. Royal(x): x is part of the Royal Guard</p1>
+    <br><p1>3. Knows(x,y): x knows y</p1>
+    <br> 
+    <br> As you approach and kneel before the King, he says <b>"You are now a Knight of the Royal Guard. Every knight in my Royal Guard knows me."</b>
+    <br>
+</div>
+
+<div class="row">
+    <form action="{{ url_for('finale')}}" method = "post">
+    <p><b>Write the logic statement:</b></p>
+        <br>
+        <br><p1>You are a knight of the Royal Guard</p1>
+        <br>
+        <p1>Knight(</p1>
+        <select name="finale1" required>
+            <option value="">Choose...</option>
+            <option value="x">x</option>
+            <option value="you">You</option>
+            <!-- you -->
+        </select>
+        <p1>)</p1>
+        <select name="finale2" required>
+            <option value="">Choose...</option>
+            <option value="and">∧</option>
+            <option value="or">∨</option>
+            <!-- and -->
+        </select>
+        <p1>Royal(</p1>
+        <select name="finale3" required>
+            <option value="">Choose...</option>
+            <option value="x">x</option>
+            <option value="you">You</option>
+            <!-- you -->
+        </select>
+        <p1>)</p1>
+    
+        <input type="hidden" name="health" value="{{health}}">
+        <input type="hidden" name="name" value="{{name}}">
+        <br>
+        <br>
+        <button type="submit">Finalize Answer</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>Proving the King's statement to be logically consistent will make you an official knight of the Royal Guard...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>You slice the <p1>[Hexadart Frog]</p1> with your sword and it falls backwards, dead. Its colorful splotches rapidly fade to white as it dies.
+    <br>What a strange monster...
+    <br> 
+    <br>You continue down the path to find that it ends at a riverbank, but there is no bridge to get across, only a pedestal.
+    </div>
+
+<div class="row">
+    <form action="{{ url_for('defeated_frog')}}" method = "post">
+    <p><b>You need to get closer to see the runes.</b></p>
+    <br>
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <button type="submit" name="river" value="approach">approach the pedestal</button>
+        <br>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts:</b> You hope to never have to fight such a large frog again...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

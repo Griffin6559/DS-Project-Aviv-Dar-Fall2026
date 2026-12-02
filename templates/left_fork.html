@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p> The path seems to be safe and you continue down it until you reach a river, but you are not the only thing at the river...
+    <br>     
+    <br>Drinking from the water, a large <p1>[Two-Toned Cobra]</p1> turns its attention towards you and <p1><i>hisses</i></p1> loudly.
+</div>
+
+<div class="row">
+    <form action="{{ url_for('left_fork')}}" method = "post">
+    <p><b>To deal damage you must convert the base 10 number to 6-bit two's complement binary</b></p>
+    <p1>-25</p1>
+    <!-- answer is 100111 -->
+    <br>
+        <input type="text" name="twosattack1">
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <br>
+        <button type="submit">Attack</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>The cobra's white stomach and black back must help it camouflage...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

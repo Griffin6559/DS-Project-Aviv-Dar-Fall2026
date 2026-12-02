@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p> You run forwards and are now within reach of the frog to deal the finishing blow. You can't mess this one up or it's all over...
+    <br> 
+    </div>
+
+<div class="row">
+    <form action="{{ url_for('hexattack3')}}" method = "post">
+    <p><b>To deal damage you must convert the base 10 number to base 16/hexadecimal</b></p>
+    <p1>4368</p1>
+    <!-- answer is 1110 -->
+    <br>
+        <input type="text" name="hexattack3">
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <br>
+        <button type="submit">Attack</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts:</b> Up close, the colors are even more vivid...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

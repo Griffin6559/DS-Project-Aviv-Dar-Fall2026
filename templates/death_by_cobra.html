@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>You have died, <p1>{{name}}</p1>.
+        <br>
+        <br> You were such a promising knight, and yet you wasted your potential. 
+        <br>You never got to make it to Inbary, you never fulfilled your dreams of becoming a royal knight, and now you never will.
+        <br>
+        <br> Instead, you were killed by a <p1>[Two-Toned Cobra]</p1>. What a way to go out...
+        <br>
+        <br>You have run out of health.
+        <br>
+        <br>
+        <br>(Well, maybe I'll give you a second chance)
+        <br><a href="{{ url_for('index') }}">Try again</a>
+    </p>
+</div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

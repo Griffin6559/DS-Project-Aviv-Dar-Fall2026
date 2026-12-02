@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p><p1><i>Oof!</i></p1> The <p1>[Binary Wolf]</p1>'s large paw slams you into the tree you had once used for rest.
+        <br> You stumble to your feet and steady your sword, you can still kill it. 
+        <br> 
+</div>
+
+<div class="row">
+    <form action="{{ url_for('woods3fail')}}" method = "post">
+    <p><b>To deal damage you must convert the 4-bit binary to base 10 </b></p>
+        <p1>0111</p1>
+        <br>
+        <!-- correct answer is 7 -->
+        <input type="text" name="attack3">
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <br>
+        <button type="submit">Attack</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts:</b> You're still alive...But for how much longer...?
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

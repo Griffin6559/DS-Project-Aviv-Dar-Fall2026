@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>You journey down the right road. Thorny brambles and vines encroach on the dirt path and trip you on one or two occasions. 
+    <br> After a few hours of struggling to manuever through the brush, you find a seemingly abandoned wooden cabin.
+</div>
+
+<div class="row">
+    <form action="{{ url_for('right')}}" method = "post">
+    <p><b>Will you stay here for the night? Or sleep in the woods? </b></p>
+        <input type="radio" name="right_path" value="cabin_bad">Cabin<br/>
+        <input type="radio" name="right_path" value="woods_bad">Woods<br/>
+        <input type="hidden" name="health" value="{{health}}">
+        <input type="hidden" name="name" value="{{name}}">
+        <br>
+        <button type="submit">Choose</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>This path is dangerous, you must have accidentally gone down the [False] path...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

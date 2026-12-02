@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>The King nods. 
+    <br>
+    <br>You did it. 
+    <br>You are now a knight of the Royal Guard.
+    <br>You have finally accomplished your dream and can live out your days as a knight here in Inbary.
+    <br>
+    <br><p1>Congratulations on completing your journey!</p1>
+    <br>You have finished the game!
+    <br>
+    <br><a href="{{ url_for('index') }}">Play Again</a>
+</div>
+
+
+
+    <div class ="row">
+    <p>
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

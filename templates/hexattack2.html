@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p> You got a good hit in, the frog backed up a few paces. You just have to close the distance and deal the final blow.
+        <br>
+    </div>
+
+<div class="row">
+    <form action="{{ url_for('hexattack2')}}" method = "post">
+    <p><b>To deal damage you must convert the base 10 number to base 16/hexadecimal</b></p>
+    <p1>5470</p1>
+    <!-- answer is 155E -->
+    <br>
+        <input type="text" name="hexattack2">
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <br>
+        <button type="submit">Attack</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts:</b> You prefer it when the frog is far away, but that won't help you kill it...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

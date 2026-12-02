@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p><p1><i>Ugh!</i></p1> You stumble and fail to hit the <p1>[Binary Wolf]</p1>.
+        <br> This next hit is your last chance to kill the beast. 
+        <br> 
+</div>
+
+<div class="row">
+    <form action="{{ url_for('woods4fail')}}" method = "post">
+    <p><b>To deal damage you must convert the 4-bit binary to base 10 </b></p>
+        <p1>1001</p1>
+        <br>
+        <!-- correct answer is 9 -->
+        <input type="text" name="attack4">
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <br>
+        <button type="submit">Attack</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1> 
+        <br> <b>Thoughts:</b> This is it. 
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

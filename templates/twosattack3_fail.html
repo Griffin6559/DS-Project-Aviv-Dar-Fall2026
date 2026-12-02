@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p> You aim for the body of the snake, but it dodges and wraps it's body around yours, trapping you in a coil of white under-belly.
+    <br>
+    <br> You might still be able to stab it before it suffocates you...     
+</div>
+
+<div class="row">
+    <form action="{{ url_for('twosattack3_fail')}}" method = "post">
+    <p><b>To deal damage you must convert the base 10 number to 6-bit two's complement binary</b></p>
+    <p1>-18</p1>
+    <!-- answer is 101110 -->
+    <br>
+        <input type="text" name="twosattack3">
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <br>
+        <button type="submit">Attack</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>It's hard to move, but just one hit might save you...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}

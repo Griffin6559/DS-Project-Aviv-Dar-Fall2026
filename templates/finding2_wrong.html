@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>You hesitate to answer your friend, unsure of what to say.
+    <br>
+    <br>Your friend asks you once more if you know any other knights in the Royal Guard. 
+    <br>To answer him properly, you must write out what this logic statement means.
+    <br>
+    <br>
+    <br><p1>1. You(x): You know x</p1>
+    <br><p1>2. Knight(x): x is a knight</p1>
+    <br><p1>3. Royal(x): x is in the Royal Guard</p1>
+    <br>
+    <br>∃x(Knight(x) ∧ Royal(x) ∧ You(x) ∧ ∀y((Knight(y) ∧ Royal(y) ∧ You(y)) → y=x))
+</div>
+
+<div class="row">
+    <form action="{{ url_for('finding2_wrong')}}" method = "post">
+
+        <input type="hidden" name="health" value="{{health}}">
+        <input type="hidden" name="name" value="{{name}}">
+
+        <select name="findoption1" required>
+            <option value="">Choose...</option>
+            <option value="unique">There exists exactly one</option>
+            <option value="multiple">There exists at least one</option>
+            <!-- unique -->
+        </select>
+        <p1>knight</p1>
+        <select name="findoption2" required>
+            <option value="">Choose...</option>
+            <option value="outside">outside of the</option>
+            <option value="within">within the</option>
+            <!-- within -->
+        </select>
+        <p1>Royal Guard</p1>
+        <select name="findoption3" required>
+            <option value="">Choose...</option>
+            <option value="doesn't_know">who does not know</option>
+            <option value="knows">who knows</option>
+            <!-- knows -->
+        </select>
+        <p1>you.</p1>
+
+        <br>
+        <br>
+        <button type="submit">Finalize Answer</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>You're having a hard time coming up with an answer...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}
