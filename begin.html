@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    </div>
+
+<div class="row">
+    <p>You begin walking down the dirt road and you encounter a fork. A sign next to the left path says: 
+        <br>
+        <br> <b>(p ∧ (p ∨ q)) ∨ ¬p</b><br>
+        <br>
+        <br>You know from your training that there is always one [True] path and one [False] path.</p>
+        <!-- p ∧ (p ∨ q) = p (absorption) 
+        p ∨ ¬p = True (complement)  
+        so the left path is True -->
+
+</div>
+
+<div class="row">
+    <form action="{{ url_for('begin')}}" method = "post">
+    <p><b>It is safest to go down the path that is [True], which one will you go down? </b></p>
+        <!-- correct path is left path -->
+        <input type="radio" name="route" value="left">Left<br/>
+        <input type="radio" name="route" value="right">Right<br/>
+        <input type="hidden" name="name" value="{{name}}">
+        <input type="hidden" name="health" value="{{health}}">
+        <br>
+        <button type="submit">Choose</button>
+    </form>
+</div>
+
+    <div class ="row">
+    <p>
+        <br>
+        <br> <b>Items you carry:</b> Sword, Armor]
+        <br> <p1><b>Health:</b> {{health}}/10</p1>
+        <br> <b>Thoughts: </b>Your first decision, it must be important...
+    </p>
+    </div>
+
+    <div class="row">
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        </div>
+
+{% endblock %}
